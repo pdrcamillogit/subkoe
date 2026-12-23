@@ -12,8 +12,7 @@ VERSAO = re.search(r'VERSAO = "(.+)"', (RAIZ / "base.py").read_text("utf-8")).gr
 P = RAIZ / "dist" / "Legenda"
 if (P / "dados").exists():
     sys.exit("dist/Legenda/dados existe: gere o programa de novo antes de empacotar")
-for guia in ("LEIA-ME.txt", "LICENSE"):
-    shutil.copy(RAIZ / guia, P)
+shutil.copy(RAIZ / "LEIA-ME.txt", P)
 lic = P / "licencas"
 lic.mkdir(exist_ok=True)
 lista = []
