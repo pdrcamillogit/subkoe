@@ -1,0 +1,73 @@
+LEGENDA
+Legendas traduzidas das vozes do VRChat, sobre o jogo.
+
+1. Extraia a pasta inteira (o programa não funciona de dentro do zip).
+2. Abra Legenda.exe.
+3. Escolha o idioma e siga as três telas.
+
+O Windows pode mostrar "O Windows protegeu o seu PC", porque o programa não
+tem assinatura paga. Só continue se você baixou de quem confia:
+"Mais informações" > "Executar assim mesmo".
+
+PRECISA DE
+Windows 10 (2004) ou 11, 64 bits, e internet para traduzir.
+Leve: 0,5 GB em disco. Preciso: 4 GB em disco e placa NVIDIA de 4 GB.
+
+O QUE SAI DO SEU COMPUTADOR
+Grátis:      só o texto das falas, para o Google Tradutor.
+             É o acesso público da página deles, sem garantia de funcionar sempre.
+ElevenLabs:  o áudio das pessoas ao redor. Avise quem está com você.
+IA:          só o texto das falas, para o OpenRouter.
+A sua própria voz é sempre reconhecida no seu PC.
+O histórico some quando o programa é encerrado.
+
+SUAS CHAVES
+Ficam em dados\chaves.json, cifradas pelo Windows para o seu usuário.
+Mesmo assim, não mande a pasta "dados" para ninguém.
+
+NO HEADSET
+A legenda aparece na tela do computador, não dentro do headset.
+
+PARA REMOVER
+Encerre o programa e apague a pasta.
+
+Projeto independente, sem ligação com a VRChat Inc., Google, ElevenLabs,
+OpenRouter ou NVIDIA. Licenças de terceiros na pasta "licencas".
+
+----------------------------------------------------------------------
+
+LEGENDA
+Translated captions for VRChat voices, on top of the game.
+
+1. Extract the whole folder (it won't run from inside the zip).
+2. Open Legenda.exe.
+3. Pick your language and follow the three screens.
+
+Windows may say "Windows protected your PC" because the app has no paid
+signature. Continue only if you trust where you got it:
+"More info" > "Run anyway".
+
+NEEDS
+Windows 10 (2004) or 11, 64-bit, and internet to translate.
+Light: 0.5 GB of disk. Accurate: 4 GB of disk and a 4 GB NVIDIA card.
+
+WHAT LEAVES YOUR COMPUTER
+Free:        only the text of what was said, to Google Translate.
+             It uses their public web access, with no guarantee it always works.
+ElevenLabs:  the audio of people around you. Tell the people you're with.
+AI:          only the text of what was said, to OpenRouter.
+Your own voice is always recognized on your PC.
+History is gone when you quit.
+
+YOUR KEYS
+Stored in dados\chaves.json, encrypted by Windows for your user.
+Even so, don't send the "dados" folder to anyone.
+
+IN THE HEADSET
+Captions show on your computer screen, not inside the headset.
+
+TO REMOVE
+Quit the app and delete the folder.
+
+Independent project, not affiliated with VRChat Inc., Google, ElevenLabs,
+OpenRouter or NVIDIA. Third-party licenses are in the "licencas" folder.

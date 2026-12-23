@@ -1,0 +1,17 @@
+# nada pessoal nem pesado vai para o repositório
+chave*.txt
+chaves.json
+config.json
+*.log*
+*.lock
+*.tmp
+.venv/
+venv/
+modelos/
+nvidia/
+dados/
+build/
+dist/
+tmp/
+versao-antiga/
+__pycache__/
