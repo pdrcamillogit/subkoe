@@ -66,4 +66,4 @@ You can turn on just one key. If credit runs out, it falls back to free. With El
 
 ---
 
-Projeto independente, sem ligação com VRChat Inc., Google, ElevenLabs, OpenRouter ou NVIDIA. / Independent project, not affiliated with any of them. · [Gerar o programa / Build](CONSTRUIR.md)
+Projeto independente, sem ligação com VRChat Inc., Google, ElevenLabs, OpenRouter ou NVIDIA. / Independent project, not affiliated with any of them. · [Gerar o programa / Build](CONSTRUIR.md) · [Licença / License: MIT](LICENSE)
