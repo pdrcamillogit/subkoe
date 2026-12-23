@@ -1,4 +1,4 @@
-"""Monta o zip de distribuição a partir de dist/Legenda e confere que nada pessoal foi junto."""
+"""Monta o zip de distribuição a partir de dist/Subkoe e confere que nada pessoal foi junto."""
 import hashlib
 import importlib.metadata as md
 import re
@@ -8,10 +8,10 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
-VERSAO = re.search(r'VERSAO = "(.+)"', (RAIZ / "base.py").read_text("utf-8")).group(1)
-P = RAIZ / "dist" / "Legenda"
+VERSAO = re.search(r'VERSAO = "\w+", "(.+)"', (RAIZ / "base.py").read_text("utf-8")).group(1)
+P = RAIZ / "dist" / "Subkoe"
 if (P / "dados").exists():
-    sys.exit("dist/Legenda/dados existe: gere o programa de novo antes de empacotar")
+    sys.exit("dist/Subkoe/dados existe: gere o programa de novo antes de empacotar")
 for guia in ("LEIA-ME.txt", "LICENSE"):
     shutil.copy(RAIZ / guia, P)
 lic = P / "licencas"
@@ -33,14 +33,14 @@ if py.exists():
 ruim = [re.compile(x) for x in (rb"sk-or-v1-[0-9a-f]{40}", rb"sk_[0-9a-f]{40}", re.escape(Path.home().name.encode()) + rb"[\\/@]")]
 arqs = [f for f in P.rglob("*") if f.is_file()]
 for f in arqs:
-    if f.name in ("chaves.json", "config.json", "chave.txt") and f.parent.name in ("Legenda", "dados") or f.suffix == ".log":
+    if f.name in ("chaves.json", "config.json", "chave.txt") and f.parent.name in ("Subkoe", "dados") or f.suffix == ".log":
         sys.exit(f"arquivo pessoal no pacote: {f}")
     b = f.read_bytes()
     for r in ruim:
         if r.search(b):
             sys.exit(f"dado pessoal em {f}: {r.pattern}")
-saida = RAIZ / "dist" / f"Legenda-{VERSAO}.zip"
+saida = RAIZ / "dist" / f"Subkoe-{VERSAO}.zip"
 with zipfile.ZipFile(saida, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for f in arqs:
-        z.write(f, Path("Legenda") / f.relative_to(P))
+        z.write(f, Path("Subkoe") / f.relative_to(P))
 print(saida, f"{saida.stat().st_size / 1e6:.0f} MB, {len(arqs)} arquivos, sha256", hashlib.sha256(saida.read_bytes()).hexdigest())

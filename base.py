@@ -9,7 +9,7 @@ import threading
 from ctypes import POINTER, byref, wintypes
 from pathlib import Path
 
-VERSAO = "1.0.1"
+NOME, VERSAO = "Subkoe", "1.0.2"
 CONGELADO = getattr(sys, "frozen", False)
 RECURSOS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
@@ -28,7 +28,7 @@ def _pasta_dados():
         teste.unlink()
         return perto
     except OSError:
-        return Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Legenda"
+        return Path(os.environ.get("LOCALAPPDATA", Path.home())) / NOME
 
 
 DADOS = _pasta_dados()

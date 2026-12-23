@@ -5,7 +5,7 @@ import os
 import sys
 import time
 
-from base import DADOS, carregar_cfg, salvar_cfg  # antes de tudo: define onde ficam os dados
+from base import DADOS, NOME, carregar_cfg, salvar_cfg  # antes de tudo: define onde ficam os dados
 
 logging.getLogger("faster_whisper").setLevel(logging.WARNING)
 logging.getLogger("comtypes").setLevel(logging.WARNING)
@@ -63,7 +63,7 @@ class Janela(QWidget):
     def __init__(self, cfg):
         super().__init__()
         self.cfg, self.itens, self.estado, self.arrasto, self.avisar = cfg, {}, "", None, lambda _: None
-        self.setWindowTitle("Legenda VRChat")
+        self.setWindowTitle(f"{NOME}: legendas")
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
         self.alca = QSizeGrip(self)
@@ -212,7 +212,7 @@ class Programa:
         self.jan.mudou.connect(self._mudou)
         self.band = QSystemTrayIcon(self.icone, app)
         self.band.activated.connect(lambda r: r == QSystemTrayIcon.Trigger and self.painel.abrir())
-        self.jan.avisar = lambda t: self.band.showMessage("Legenda", t, self.icone, 4000)
+        self.jan.avisar = lambda t: self.band.showMessage(NOME, t, self.icone, 4000)
         self.fazer_painel()
         self.band.show()
 
@@ -269,7 +269,7 @@ class Programa:
         elif chave == "pausado":
             self.motor.pausado = self.voz.pausado = self.jan.pausado
             self.a_pausa.setText(T("continuar" if self.jan.pausado else "pausar"))
-            self.band.setToolTip("Legenda" + (f" · {T('st_pausado')}" if self.jan.pausado else ""))
+            self.band.setToolTip(NOME + (f" · {T('st_pausado')}" if self.jan.pausado else ""))
 
     def iniciar(self):
         self.motor.start()
@@ -294,7 +294,7 @@ class Programa:
 
 def main():
     app = QApplication(sys.argv)
-    app.setApplicationName("Legenda")
+    app.setApplicationName(NOME)
     app.setQuitOnLastWindowClosed(False)
     trava = QLockFile(str(DADOS / "legenda.lock"))
     outra = QLocalSocket()

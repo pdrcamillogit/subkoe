@@ -1,9 +1,9 @@
-"""Abre dist/Legenda como num PC limpo: primeiro uso, uso normal e segunda cópia. Mostra janelas por alguns segundos."""
+"""Abre dist/Subkoe como num PC limpo: primeiro uso, uso normal e segunda cópia. Mostra janelas por alguns segundos."""
 import ctypes, json, os, shutil, subprocess, sys, time
 from ctypes import wintypes
 from pathlib import Path
 from PySide6.QtGui import QGuiApplication
-R = Path(__file__).resolve().parent.parent; EXE = R / "dist/Legenda/Legenda.exe"; u = ctypes.windll.user32; app = QGuiApplication([])
+R = Path(__file__).resolve().parent.parent; EXE = R / "dist/Subkoe/Subkoe.exe"; u = ctypes.windll.user32; app = QGuiApplication([])
 def janelas(pid):
     o = []
     @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)

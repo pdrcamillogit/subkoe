@@ -1,15 +1,15 @@
 <img src="docs/icone.png" width="72" align="left" alt="">
 
-# Legenda
+# Subkoe
 
-Legendas traduzidas das vozes do VRChat, em cima do jogo. **[Baixar para Windows](../../releases/latest)** · [English](#english)
+Legendas traduzidas das vozes do VRChat, em cima do jogo. *Sub* de legenda, *koe* (声) de voz. **[Baixar para Windows](../../releases/latest)** · [English](#english)
 
 ![Tela principal e estilos de legenda](docs/tela-pt.png)
 
 ## Como usar
 
 1. Baixe o `.zip` e extraia a pasta inteira.
-2. Abra `Legenda.exe`. O programa não tem assinatura paga, então o Windows pode avisar: **Mais informações › Executar assim mesmo**.
+2. Abra `Subkoe.exe`. O programa não tem assinatura paga, então o Windows pode avisar: **Mais informações › Executar assim mesmo**.
 3. Escolha seu idioma e siga as telas.
 
 A caixa das legendas aparece quando o VRChat abre. Para escolher o lugar e o estilo antes, use a aba **Visual**.
@@ -43,12 +43,12 @@ Dá para ligar só uma das duas chaves. Se o saldo acabar, volta ao grátis. Com
 <a name="english"></a>
 ## English
 
-Translated captions for VRChat voices, on top of the game. **[Download for Windows](../../releases/latest)**
+Translated captions for VRChat voices, on top of the game. *Sub* for subtitles, *koe* (声) for voice. **[Download for Windows](../../releases/latest)**
 
 ![Main screen and caption styles](docs/tela-en.png)
 
 1. Download the `.zip` and extract the whole folder.
-2. Open `Legenda.exe`. The app has no paid signature, so Windows may warn you: **More info › Run anyway**.
+2. Open `Subkoe.exe`. The app has no paid signature, so Windows may warn you: **More info › Run anyway**.
 3. Pick your language and follow the screens.
 
 | | Understand speech | Translate | What leaves your PC |

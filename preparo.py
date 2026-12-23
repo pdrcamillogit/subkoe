@@ -162,7 +162,7 @@ class Preparo(threading.Thread):
         self.ao_andar(self.feito, self.total)
 
     def _baixar(self, parte, url, tem):
-        cab = {"User-Agent": "legenda", **({"Range": f"bytes={tem}-"} if tem else {})}
+        cab = {"User-Agent": "subkoe", **({"Range": f"bytes={tem}-"} if tem else {})}
         with urllib.request.urlopen(urllib.request.Request(url, headers=cab), timeout=20) as r:
             if tem and r.status != 206:  # o servidor não aceitou retomar
                 self.feito, tem = self.feito - tem, 0

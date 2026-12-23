@@ -16,7 +16,7 @@ import contas
 import desenho
 import icones
 import preparo
-from base import DADOS, VERSAO, chaves
+from base import DADOS, NOME, VERSAO, chaves
 from idiomas import NATIVOS, destinos, falados
 from pecas import (ALTO, AMARELO, CORAL, ESTILO, FRACO, FUNDO, NOITE, PALCO, RISCO, TINTA, Aba, Balao, Barra, Botao,
                    BotaoIcone, Chave, Duplo, Elo, Icone, Pausa, Seletor, Tocavel, letra, misturar, rotulo)
@@ -455,7 +455,7 @@ class Assistente(QWidget):
         if not self.pilha.count():
             m = QLabel()
             m.setPixmap(QPixmap.fromImage(icones.marca(52)))
-            lay.addWidget(m)
+            lay.addLayout(linha(m, rotulo(NOME, 30, AMARELO, 700), None, espaco=14))
             lay.addSpacing(18)
         lay.addWidget(rotulo(titulo, 28, peso=700, quebra=True))
         if sub:
@@ -574,7 +574,7 @@ class Painel(QWidget):
         self.st_cap, self.st_mot, self.st_mic, self.erro_baixar = "aguardando", "carregando", "mic_desligado", None
         self.feito = self.total = 0.0
         self.saldos, self.lido_em, self.avisou = {}, {}, False
-        self.setWindowTitle("Legenda")
+        self.setWindowTitle(NOME)
         self.setWindowIcon(icone)
         self.setStyleSheet(ESTILO)
         self.setFixedSize(LARGURA, ALTURA)
@@ -776,7 +776,7 @@ class Painel(QWidget):
         marca = QLabel()
         marca.setPixmap(QPixmap.fromImage(icones.marca(36)))
         t = coluna(espaco=1)
-        t.addWidget(rotulo(f"Legenda {VERSAO}", 15, peso=600))
+        t.addWidget(rotulo(f"{NOME} {VERSAO}", 15, peso=600))
         t.addWidget(rotulo(T("nao_oficial"), 13, FRACO))
         pe = QHBoxLayout()
         pe.setSpacing(12)

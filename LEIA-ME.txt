@@ -1,8 +1,8 @@
-LEGENDA
+SUBKOE
 Legendas traduzidas das vozes do VRChat, sobre o jogo.
 
 1. Extraia a pasta inteira (o programa não funciona de dentro do zip).
-2. Abra Legenda.exe.
+2. Abra Subkoe.exe.
 3. Escolha o idioma e siga as três telas.
 
 O Windows pode mostrar "O Windows protegeu o seu PC", porque o programa não
@@ -36,11 +36,11 @@ OpenRouter ou NVIDIA. Licenças de terceiros na pasta "licencas".
 
 ----------------------------------------------------------------------
 
-LEGENDA
+SUBKOE
 Translated captions for VRChat voices, on top of the game.
 
 1. Extract the whole folder (it won't run from inside the zip).
-2. Open Legenda.exe.
+2. Open Subkoe.exe.
 3. Pick your language and follow the three screens.
 
 Windows may say "Windows protected your PC" because the app has no paid
