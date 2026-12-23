@@ -71,3 +71,40 @@ Quit the app and delete the folder.
 
 Independent project, not affiliated with VRChat Inc., Google, ElevenLabs,
 OpenRouter or NVIDIA. Third-party licenses are in the "licencas" folder.
+
+----------------------------------------------------------------------
+
+SUBKOE
+VRChatで聞こえる声を翻訳し、ゲーム画面の上に字幕で表示します。
+
+1. フォルダーごと展開してください（zipの中からは動きません）。
+2. Subkoe.exe を開きます。
+3. 言語を選び、3つの画面に沿って進めます。
+
+有料の署名がないため「WindowsによってPCが保護されました」と表示されることが
+あります。入手元を信頼できる場合のみ「詳細情報」>「実行」を選んでください。
+
+必要環境
+Windows 10（2004）以降または11の64ビット版。翻訳にはインターネット接続が必要です。
+軽量：空き容量0.5 GB。高精度：空き容量4 GBと、4 GB以上のNVIDIA GPU。
+
+PCの外に送られるもの
+無料：        会話のテキストのみ（Google翻訳へ）。
+              公開Webアクセスを使うため、常に動く保証はありません。
+ElevenLabs：  周りの人の音声。一緒にいる人に伝えてください。
+AI：          会話のテキストのみ（OpenRouterへ）。
+自分の声は、常にこのPCの中で認識されます。
+履歴は終了すると消えます。
+
+キーについて
+dados\chaves.json に、Windowsの機能で暗号化して保存します。
+それでも「dados」フォルダーは誰にも渡さないでください。
+
+ヘッドセットについて
+字幕はPCの画面に表示されます。ヘッドセット内には表示されません。
+
+削除するには
+アプリを終了し、フォルダーを削除してください。
+
+個人制作のアプリです。VRChat Inc.、Google、ElevenLabs、OpenRouter、NVIDIAとは
+関係ありません。第三者のライセンスは「licencas」フォルダーにあります。

@@ -1,4 +1,5 @@
 """Legendas traduzidas das vozes do VRChat, em uma janela sobre o jogo."""
+import ctypes
 import logging
 import logging.handlers
 import os
@@ -155,8 +156,8 @@ class Janela(QWidget):
         w, h = self.width(), self.height()
         solta = not self.cfg["travada"]
         if solta:  # moldura visível só enquanto dá para mover; o alfa mínimo recebe o clique
-            p.setPen(QColor(255, 210, 63, 150))
-            p.setBrush(QColor(10, 29, 33, 90))
+            p.setPen(QColor(90, 150, 255, 200))
+            p.setBrush(QColor(14, 17, 22, 90))
             p.drawRoundedRect(QRectF(.5, .5, w - 1, h - 1), 6, 6)
         itens = [v[1:] for v in self.itens.values()]
         if itens:
@@ -169,7 +170,7 @@ class Janela(QWidget):
             p.setPen(Qt.NoPen)
             p.setBrush(QColor(0, 0, 0, 160))
             p.drawRect(QRectF(9, h - 21, 12, 12))
-            p.setBrush(QColor("#ffd23f"))
+            p.setBrush(QColor("#5a96ff"))
             p.drawRect(QRectF(11, h - 19, 8, 8))
 
     def mousePressEvent(self, e):
@@ -293,6 +294,8 @@ class Programa:
 
 
 def main():
+    # Sem isto, ao rodar pelo código, a barra de tarefas mostra o ícone do Python.
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(NOME)
     app = QApplication(sys.argv)
     app.setApplicationName(NOME)
     app.setQuitOnLastWindowClosed(False)

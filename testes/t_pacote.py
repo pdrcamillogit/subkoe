@@ -27,4 +27,4 @@ def abrir(dados, nome, espera, seg):
     finally: p.kill(); p.wait()
 n = R / "tmp/novo"; shutil.rmtree(n, True); n.mkdir(parents=True); abrir(n, "novo", ["Captura"], 15)
 d = Path(sys.argv[1]); (d / "config.json").write_text(json.dumps({"configurado": True, "processo": "explorer.exe", "interface": "pt", "destino": "pt", "modelo": "large-v3-turbo", "janela": [60, 60, 700, 200]}))
-abrir(d, "uso", ["em cuda", "falhou", "Traceback"], 40)
+abrir(d, "uso", ["em cuda" if (d / "modelos").exists() else "ouvindo", "falhou", "Traceback"], 40)

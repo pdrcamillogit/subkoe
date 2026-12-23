@@ -1,4 +1,4 @@
-"""Ícones próprios, desenhados em grade de 24 com traço reto, no mesmo peso da letra da interface."""
+"""Ícones próprios, desenhados em grade de 24 com traço reto, todos no mesmo peso."""
 import struct
 
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QRectF, Qt
@@ -47,8 +47,8 @@ def desenhar(p, nome, x, y, lado, cor, peso=2.1):
 
 
 MARCA = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-         '<path d="M8 6h48a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H28L14 61V50H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#ffd23f"/>'
-         '<path d="M13 23h38v7H13zM13 35h24v7H13z" fill="#0c2328"/></svg>')
+         '<path d="M8 6h48a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H28L14 61V50H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#0050e6"/>'
+         '<path d="M13 23h38v7H13zM13 35h24v7H13z" fill="#ffffff"/></svg>')
 
 
 def marca(lado):

@@ -58,6 +58,20 @@ clique(q.amostras["tarja"]); assert g.cfg["estilo"] == "tarja"; clique(q.interru
 clique(q.pausa); assert not g.jan.isVisible() and g.motor.pausado and q.palco.estado == "Paused"; clique(q.pausa); assert g.jan.isVisible() and not g.motor.pausado
 # remover a chave desliga o modo
 q.abrir_conta("elevenlabs"); clique(q.contas["elevenlabs"].tira); clique(q.contas["elevenlabs"].fim); assert not g.cfg["nuvem"] and not base.chaves.ler("elevenlabs")
+# japonês, e cada língua cabe na menor janela sem cortar texto
+clique(q.lingua, QPoint(300, 20)); QTest.qWait(500); r = g.painel; assert r is not q and r.abas[0].text() == "聞く" and g.cfg["interface"] == "ja"
+from PySide6.QtWidgets import QLabel
+from PySide6.QtGui import QFontMetrics
+for n, x in enumerate((60, 180, 300)):
+    r = g.painel; clique(r.lingua, QPoint(x, 20)); QTest.qWait(400); r = g.painel
+    for tam in ((660, 640), (725, 664), (1300, 950)):
+        r.resize(*tam); assert (r.width(), r.height()) == tam, (n, tam, r.size())
+        for k in range(5):
+            r.trocar_aba(k); QTest.qWait(15); pag = r.paginas.currentWidget()
+            assert pag.minimumSizeHint().height() <= r.paginas.height(), (n, k, tam, pag.minimumSizeHint(), r.paginas.size())
+            for w in pag.findChildren(QLabel):
+                if w.isVisible() and w.text() and not w.wordWrap(): assert w.width() + 1 >= w.sizeHint().width(), (n, k, tam, w.text(), w.width(), w.sizeHint().width())
+clique(g.painel.lingua, QPoint(180, 20)); QTest.qWait(400); assert g.cfg["interface"] == "en"
 import json; s = json.loads((d / "config.json").read_text("utf-8")); assert s["interface"] == "en" and s["estilo"] == "tarja"
 import textos, re
 usadas = set(re.findall(r'T\("(\w+)"', "".join((raiz / f).read_text("utf-8") for f in ("painel.py", "pecas.py", "legenda.py", "motor.py"))))

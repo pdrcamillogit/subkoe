@@ -5,7 +5,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPen, QTextCharFormat, QTextCursor, QTextDocument, QTextOption
 
 ESTILOS = ("cinema", "tarja", "vidro")
-CORES = {"cinema": ("#ffe04a", "#f4f1e6"), "tarja": ("#ffffff", "#d5dad8"), "vidro": ("#ffffff", "#b9cfcf")}
+CORES = {"cinema": ("#ffe04a", "#f4f1e6"), "tarja": ("#ffffff", "#d5dad8"), "vidro": ("#ffffff", "#c3cad6")}
 
 
 def _doc(itens, estilo, fonte, original, largura):
@@ -40,6 +40,17 @@ def _contorno(d, fonte):
     return d
 
 
+def altura(itens, estilo, fonte, original, largura, limite):
+    """Altura que as legendas vão ocupar, até o limite."""
+    itens = list(itens)
+    while itens:
+        alt = _doc(itens, estilo, fonte, original, largura - 24).size().height()
+        if alt <= limite or len(itens) == 1:
+            return min(alt, limite)
+        itens.pop(0)
+    return 0
+
+
 def legendas(p, area, itens, estilo, fonte, original):
     """itens: [(idioma, original, tradução)]. Apoia no fundo da área; o que não couber em cima some inteiro."""
     itens = list(itens)
@@ -57,7 +68,7 @@ def legendas(p, area, itens, estilo, fonte, original):
     if estilo == "vidro":
         util = min(area.width(), d.idealWidth() + 36)
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor(8, 26, 30, 190))
+        p.setBrush(QColor(14, 17, 22, 190))
         p.drawRoundedRect(QRectF(area.center().x() - util / 2, topo, util, alt + 2), 6, 6)
     p.translate(QPointF(area.x() + 12, topo))
     if estilo == "cinema":

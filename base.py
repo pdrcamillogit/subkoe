@@ -9,7 +9,7 @@ import threading
 from ctypes import POINTER, byref, wintypes
 from pathlib import Path
 
-NOME, VERSAO = "Subkoe", "1.0.2"
+NOME, VERSAO = "Subkoe", "1.1.0"
 CONGELADO = getattr(sys, "frozen", False)
 RECURSOS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 

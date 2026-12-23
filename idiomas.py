@@ -16,6 +16,16 @@ DESTINOS = {
     "hr": ("Croata", "Croatian"), "sr": ("Sérvio", "Serbian"), "lt": ("Lituano", "Lithuanian"),
     "lv": ("Letão", "Latvian"), "et": ("Estoniano", "Estonian"),
 }
+JAPONES = {
+    "pt": "ポルトガル語 (ブラジル)", "pt-PT": "ポルトガル語 (ポルトガル)", "en": "英語", "es": "スペイン語", "ja": "日本語",
+    "ko": "韓国語", "zh-CN": "中国語 (簡体字)", "zh-TW": "中国語 (繁体字)", "fr": "フランス語", "de": "ドイツ語",
+    "it": "イタリア語", "ru": "ロシア語", "uk": "ウクライナ語", "pl": "ポーランド語", "nl": "オランダ語",
+    "sv": "スウェーデン語", "no": "ノルウェー語", "da": "デンマーク語", "fi": "フィンランド語", "cs": "チェコ語",
+    "sk": "スロバキア語", "hu": "ハンガリー語", "ro": "ルーマニア語", "bg": "ブルガリア語", "el": "ギリシャ語",
+    "tr": "トルコ語", "ar": "アラビア語", "he": "ヘブライ語", "fa": "ペルシア語", "hi": "ヒンディー語", "th": "タイ語",
+    "vi": "ベトナム語", "id": "インドネシア語", "ms": "マレー語", "tl": "フィリピン語", "ca": "カタルーニャ語",
+    "hr": "クロアチア語", "sr": "セルビア語", "lt": "リトアニア語", "lv": "ラトビア語", "et": "エストニア語",
+}
 # O Whisper não separa variantes: só existe "pt" e "zh".
 FALADOS = {"pt": ("Português", "Portuguese"), "zh": ("Chinês", "Chinese"),
            **{c: n for c, n in DESTINOS.items() if "-" not in c and c != "pt"}}
@@ -24,11 +34,13 @@ NATIVOS = {"pt": "Português", "en": "English", "es": "Español", "ja": "日本�
 
 
 def destinos(i):
-    return {c: n[i] for c, n in DESTINOS.items()}
+    """i: 0 português, 1 inglês, 2 japonês."""
+    return {c: JAPONES[c] if i == 2 else n[i] for c, n in DESTINOS.items()}
 
 
 def falados(i, automatico):
-    return {"auto": automatico, **{c: n[i] for c, n in FALADOS.items()}}
+    return {"auto": automatico, **{c: {"pt": "ポルトガル語", "zh": "中国語"}.get(c) or JAPONES[c] if i == 2 else n[i]
+                                    for c, n in FALADOS.items()}}
 
 
 # O Scribe responde com códigos de três letras.

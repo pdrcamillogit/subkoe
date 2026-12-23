@@ -2,7 +2,7 @@
 
 # Subkoe
 
-Legendas traduzidas das vozes do VRChat, em cima do jogo. *Sub* de legenda, *koe* (声) de voz. **[Baixar para Windows](../../releases/latest)** · [English](#english)
+Legendas traduzidas das vozes do VRChat, em cima do jogo. *Sub* de legenda, *koe* (声) de voz. **[Baixar para Windows](../../releases/latest)** · [English](#english) · [日本語](#japanese)
 
 ![Tela principal e estilos de legenda](docs/tela-pt.png)
 
@@ -63,6 +63,32 @@ You can turn on just one key. If credit runs out, it falls back to free. With El
 **Needs:** Windows 10 (2004) or 11, 64-bit, and internet. *Light* mode uses the processor and 0.5 GB of disk. *Accurate* mode needs a 4 GB NVIDIA card and 4 GB of disk.
 
 **Good to know:** captions show on the computer screen, not inside the headset. Free translation uses Google Translate's public web access, which is unofficial and may fail. Keys are encrypted by Windows, and history is gone when you quit.
+
+---
+
+<a name="japanese"></a>
+## 日本語
+
+VRChatで聞こえる声を翻訳し、ゲーム画面の上に字幕で表示します。*Sub* は字幕（subtitle）、*koe* は「声」です。**[Windows版をダウンロード](../../releases/latest)**
+
+![メイン画面と字幕スタイル](docs/tela-ja.png)
+
+1. `.zip` をダウンロードし、フォルダーごと展開します。
+2. `Subkoe.exe` を開きます。有料の署名がないため、Windowsの警告が出ることがあります：**詳細情報 › 実行**。
+3. 言語を選び、画面の案内に沿って進めます。
+
+| | 音声認識 | 翻訳 | PCの外に送られるもの |
+|---|---|---|---|
+| **無料** | このPC（Whisper） | Google | テキストのみ |
+| **自分のキー** | ElevenLabs | AI（OpenRouter経由） | 周りの人の声とテキスト |
+
+キーは片方だけでも使えます。残高がなくなると無料版に切り替わります。ElevenLabsを使うときは、一緒にいる人に伝えてください。
+
+![初回起動とキーの接続](docs/comecar-ja.png)
+
+**必要環境：** Windows 10（2004）以降または11の64ビット版、インターネット接続。「軽量」はCPUで動作し、空き容量0.5 GBが必要です。「高精度」は4 GB以上のNVIDIA GPUと、空き容量4 GBが必要です。
+
+**ご注意：** 字幕はPCの画面に表示され、ヘッドセット内には表示されません。無料の翻訳はGoogle翻訳の公開Webアクセスを使う非公式な方法のため、動かなくなることがあります。キーはWindowsの機能で暗号化され、履歴は終了すると消えます。
 
 ---
 

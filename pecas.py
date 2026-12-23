@@ -9,33 +9,34 @@ from PySide6.QtWidgets import (QAbstractButton, QFrame, QLabel, QLineEdit, QList
 import icones
 from textos import T
 
-# Petróleo de sala escura e o amarelo das legendas de filme. O amarelo só marca o que está ativo.
-TRILHO, FUNDO, PALCO, ALTO, RISCO = "#0f2a30", "#17383f", "#0a1d21", "#20484f", "#2f5d65"
-TINTA, FRACO, AMARELO, NOITE, CORAL = "#f6f2e4", "#a5c0bf", "#ffd23f", "#0c2328", "#ff8a66"
-LETRA = "'Bahnschrift','Segoe UI','Yu Gothic UI','Malgun Gothic','Microsoft YaHei UI'"
+# Claro e plano. O azul só marca o que está ativo ou é a ação da tela.
+FUNDO, BASE, PALCO, ALTO, RISCO = "#ffffff", "#f4f5f7", "#e2e9f6", "#dae5fa", "#c8cdd6"
+TINTA, FRACO, AZUL, BRANCO, ERRO = "#0e1116", "#4b525e", "#0050e6", "#ffffff", "#c3301c"
+LETRA = "'Segoe UI','Yu Gothic UI','Malgun Gothic','Microsoft YaHei UI'"
 
 ESTILO = f"""
 * {{ font-family:{LETRA}; font-size:15px; color:{TINTA}; }}
 QWidget#fundo {{ background:{FUNDO}; }}
-QWidget#trilho {{ background:{TRILHO}; }}
+QWidget#abas {{ background:{FUNDO}; border-bottom:1px solid {RISCO}; }}
+QWidget#rodape {{ background:{BASE}; border-top:1px solid {RISCO}; }}
 QLabel {{ background:transparent; }}
-QToolTip {{ background:{NOITE}; color:{TINTA}; border:1px solid {RISCO}; padding:5px 8px; font-size:13px; }}
-QFrame#lista {{ background:{TRILHO}; border:1px solid {RISCO}; }}
-QLineEdit {{ background:{PALCO}; border:2px solid {RISCO}; border-radius:4px; padding:8px 10px; selection-background-color:{AMARELO}; selection-color:{NOITE}; }}
-QLineEdit:focus {{ border-color:{AMARELO}; }}
+QToolTip {{ background:{TINTA}; color:white; border:0; padding:6px 9px; font-size:13px; }}
+QFrame#lista {{ background:{FUNDO}; border:1px solid {RISCO}; }}
+QLineEdit {{ background:{FUNDO}; border:1px solid #8b93a0; border-radius:6px; padding:9px 11px; selection-background-color:{AZUL}; selection-color:white; }}
+QLineEdit:focus {{ border:2px solid {AZUL}; padding:8px 10px; }}
 QListWidget {{ background:transparent; border:0; outline:0; }}
-QListWidget::item {{ padding:6px 9px; }}
-QListWidget::item:hover {{ background:{ALTO}; }}
-QListWidget::item:selected {{ background:{AMARELO}; color:{NOITE}; }}
-QListWidget#historico::item {{ padding:0; border-bottom:1px solid {ALTO}; }}
-QListWidget#historico::item:selected {{ background:{ALTO}; }}
+QListWidget::item {{ padding:6px 9px; border-radius:4px; }}
+QListWidget::item:hover {{ background:{BASE}; }}
+QListWidget::item:selected {{ background:{AZUL}; color:white; }}
+QListWidget#historico::item {{ padding:0; border-radius:0; border-bottom:1px solid #e3e6eb; }}
+QListWidget#historico::item:selected {{ background:{PALCO}; }}
 QSlider {{ background:transparent; min-height:26px; }}
-QSlider::groove:horizontal {{ height:4px; background:{RISCO}; }}
-QSlider::sub-page:horizontal {{ height:4px; background:{AMARELO}; }}
-QSlider::handle:horizontal {{ width:10px; height:22px; margin:-9px 0; border-radius:2px; background:{TINTA}; }}
-QSlider::handle:horizontal:hover, QSlider::handle:horizontal:focus {{ background:{AMARELO}; }}
+QSlider::groove:horizontal {{ height:4px; border-radius:2px; background:{RISCO}; }}
+QSlider::sub-page:horizontal {{ height:4px; border-radius:2px; background:{AZUL}; }}
+QSlider::handle:horizontal {{ width:18px; height:18px; margin:-7px 0; border-radius:9px; background:{AZUL}; }}
+QSlider::handle:horizontal:hover, QSlider::handle:horizontal:focus {{ background:#003cb0; }}
 QScrollBar:vertical {{ background:transparent; width:8px; }}
-QScrollBar::handle:vertical {{ background:{RISCO}; min-height:30px; }}
+QScrollBar::handle:vertical {{ background:#a9b0bc; border-radius:4px; min-height:30px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ height:0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background:transparent; }}
 """
@@ -43,7 +44,7 @@ QScrollBar::add-page, QScrollBar::sub-page {{ background:transparent; }}
 
 def letra(px, peso=QFont.Normal):
     f = QFont()
-    f.setFamilies(["Bahnschrift", "Segoe UI", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei UI"])
+    f.setFamilies(["Segoe UI", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei UI"])
     f.setPixelSize(px)
     f.setWeight(peso)
     return f
@@ -112,6 +113,7 @@ class Botao(Tocavel):
     def __init__(self, texto, icone=None, cheio=False, dica="", ao_clicar=None, alto=42):
         super().__init__(texto, dica)
         self.icone, self.cheio, self.alto = icone, cheio, alto
+        self.grande = cheio and alto >= 50  # a ação que manda na tela
         self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
         if ao_clicar:
             self.clicked.connect(lambda: ao_clicar())
@@ -123,7 +125,9 @@ class Botao(Tocavel):
         self.update()
 
     def sizeHint(self):
-        w = QFontMetrics(letra(15, QFont.DemiBold)).horizontalAdvance(self.text())
+        w = QFontMetrics(letra(18 if self.grande else 15, QFont.DemiBold)).horizontalAdvance(self.text())
+        if self.grande:
+            return QSize(w + 48 + (32 if self.icone else 0), self.alto)
         return QSize(w + 34 + (26 if self.icone else 0), self.alto)
 
     def paintEvent(self, _):
@@ -131,17 +135,17 @@ class Botao(Tocavel):
         r = QRectF(self.rect()).adjusted(1, 1, -1, -1)
         if self.cheio:
             p.setPen(Qt.NoPen)
-            p.setBrush(misturar(AMARELO, "#ffffff", .3 * self.luz))
+            p.setBrush(misturar(AZUL, "#000000", .18 * self.luz))
         else:
-            p.setPen(QPen(misturar(RISCO, FRACO, self.luz), 2))
-            p.setBrush(misturar(FUNDO, ALTO, self.luz))
-        p.drawRoundedRect(r, 4, 4)
-        cor = NOITE if self.cheio else TINTA
-        x = 17
+            p.setPen(QPen(misturar(RISCO, FRACO, self.luz), 1))
+            p.setBrush(misturar(FUNDO, BASE, self.luz))
+        p.drawRoundedRect(r, 6, 6)
+        cor = BRANCO if self.cheio else TINTA
+        x, lado = (24, 26) if self.grande else (17, 18)
         if self.icone:
-            icones.desenhar(p, self.icone, x - 2, self.height() / 2 - 9, 18, cor)
-            x += 24
-        p.setFont(letra(15, QFont.DemiBold))
+            icones.desenhar(p, self.icone, x - 2, (self.height() - lado) / 2, lado, cor)
+            x += lado + 6
+        p.setFont(letra(18 if self.grande else 15, QFont.DemiBold))
         p.setPen(QColor(cor))
         p.drawText(QRectF(x, 0, self.width() - x, self.height()), Qt.AlignVCenter, self.text())
         self.foco(p)
@@ -173,64 +177,25 @@ class Elo(Tocavel):
 
 
 class Aba(Tocavel):
-    """Item do trilho. A aba aberta se junta à página, como uma ficha de arquivo."""
-
     def __init__(self, icone, texto):
         super().__init__(texto)
         self.icone = icone
         self.setCheckable(True)
         self.setAutoExclusive(True)
-        self.setFixedSize(92, 74)
+        self.setFixedHeight(77)
+        self.setMinimumWidth(90)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
 
     def paintEvent(self, _):
         p = self.pincel()
+        w = self.width()
+        cor = AZUL if self.isChecked() else misturar("#2b3038", AZUL, self.luz).name()
+        icones.desenhar(p, self.icone, w / 2 - 14, 11, 28, cor)
+        p.setFont(letra(15, QFont.DemiBold if self.isChecked() else QFont.Normal))
+        p.setPen(QColor(cor))
+        p.drawText(QRectF(0, 43, w, 22), Qt.AlignCenter, self.text())
         if self.isChecked():
-            p.fillRect(self.rect(), QColor(FUNDO))
-        elif self.luz:
-            p.fillRect(self.rect(), misturar(TRILHO, FUNDO, .5 * self.luz))
-        cor = AMARELO if self.isChecked() else misturar(FRACO, TINTA, self.luz).name()
-        icones.desenhar(p, self.icone, self.width() / 2 - 13, 13, 26, cor)
-        p.setFont(letra(13, QFont.DemiBold if self.isChecked() else QFont.Normal))
-        p.setPen(QColor(TINTA if self.isChecked() else FRACO))
-        p.drawText(QRectF(0, 45, self.width(), 18), Qt.AlignCenter, self.text())
-        self.foco(p, 0)
-
-
-class Pausa(Tocavel):
-    def __init__(self):
-        super().__init__()
-        self.setFixedSize(56, 56)
-        self.parado = False
-
-    def definir(self, parado):
-        self.parado = parado
-        nome = T("continuar" if parado else "pausar")
-        self.setAccessibleName(nome)
-        self.setToolTip(nome)
-        self.update()
-
-    def paintEvent(self, _):
-        p = self.pincel()
-        p.setPen(Qt.NoPen)
-        p.setBrush(misturar(AMARELO, "#ffffff", .3 * self.luz))
-        p.drawEllipse(2, 2, 52, 52)
-        icones.desenhar(p, "tocar" if self.parado else "pausar", 15, 15, 26, NOITE)
-        if self.hasFocus():
-            p.setBrush(Qt.NoBrush)
-            p.setPen(QPen(QColor(TINTA), 2))
-            p.drawEllipse(1, 1, 54, 54)
-
-
-class BotaoIcone(Tocavel):
-    def __init__(self, icone, dica, ao_clicar):
-        super().__init__("", dica)
-        self.icone = icone
-        self.setFixedSize(40, 36)
-        self.clicked.connect(lambda: ao_clicar())
-
-    def paintEvent(self, _):
-        p = self.pincel()
-        icones.desenhar(p, self.icone, 10, 8, 20, misturar(FRACO, TINTA, self.luz).name())
+            p.fillRect(QRectF(0, self.height() - 3, w, 3), QColor(AZUL))
         self.foco(p)
 
 
@@ -241,7 +206,7 @@ class Duplo(QWidget):
     def __init__(self, opcoes, atual=0, largura=236, nome=""):
         super().__init__()
         self.opcoes, self.atual = opcoes, atual  # [(ícone ou None, texto)]
-        self.setFixedSize(largura, 40)
+        self.setFixedSize(largura, 46)
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setAccessibleName(nome)
@@ -283,19 +248,20 @@ class Duplo(QWidget):
         if not self.isEnabled():
             p.setOpacity(.4)
         w, h = self.width() / len(self.opcoes), self.height()
+        p.setPen(QPen(QColor(RISCO), 1))
+        p.setBrush(QColor(BASE))
+        p.drawRoundedRect(QRectF(self.rect()).adjusted(.5, .5, -.5, -.5), 6, 6)
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor(PALCO))
-        p.drawRoundedRect(QRectF(self.rect()), 4, 4)
-        p.setBrush(QColor(AMARELO))
-        p.drawRoundedRect(QRectF(self.pos_ * w + 3, 3, w - 6, h - 6), 3, 3)
+        p.setBrush(QColor(AZUL))
+        p.drawRoundedRect(QRectF(self.pos_ * w, 0, w, h), 6, 6)
         for i, (ic, texto) in enumerate(self.opcoes):
-            cor = misturar(FRACO, NOITE, max(0.0, 1 - abs(self.pos_ - i)))
-            p.setFont(letra(14, QFont.DemiBold))
+            cor = misturar(TINTA, BRANCO, max(0.0, 1 - abs(self.pos_ - i)))
+            p.setFont(letra(15, QFont.DemiBold))
             tw = p.fontMetrics().horizontalAdvance(texto)
-            x = i * w + (w - tw - (22 if ic else 0)) / 2
+            x = i * w + (w - tw - (28 if ic else 0)) / 2
             if ic:
-                icones.desenhar(p, ic, x, h / 2 - 8, 16, cor.name(), 2.3)
-                x += 22
+                icones.desenhar(p, ic, x, h / 2 - 10, 20, cor.name())
+                x += 28
             p.setPen(cor)
             p.drawText(QRectF(x, 0, tw + 4, h), Qt.AlignVCenter, texto)
         if self.hasFocus():
@@ -346,10 +312,10 @@ class Chave(Tocavel):
             p.drawText(QRectF(4, 0, w - 70, h), Qt.AlignVCenter, self.text())
         t = QRectF(w - 54, h / 2 - 13, 50, 26)
         p.setPen(Qt.NoPen)
-        p.setBrush(misturar(misturar(RISCO, FRACO, .3 * self.luz), AMARELO, self.pos_))
-        p.drawRoundedRect(t, 4, 4)
-        p.setBrush(misturar(TINTA, NOITE, self.pos_))
-        p.drawRoundedRect(QRectF(t.x() + 4 + 24 * self.pos_, t.y() + 4, 18, 18), 2, 2)
+        p.setBrush(misturar(misturar("#9aa2af", FRACO, .4 * self.luz), AZUL, self.pos_))
+        p.drawRoundedRect(t, 13, 13)
+        p.setBrush(QColor(BRANCO))
+        p.drawEllipse(QRectF(t.x() + 4 + 24 * self.pos_, t.y() + 4, 18, 18))
         self.foco(p)
 
 
@@ -442,17 +408,17 @@ class Seletor(Tocavel):
     def paintEvent(self, _):
         p = self.pincel()
         w, h = self.width(), self.height()
-        p.setPen(QPen(QColor(AMARELO) if self.pop.isVisible() else misturar(RISCO, FRACO, self.luz), 2))
+        p.setPen(QPen(QColor(AZUL) if self.pop.isVisible() else misturar("#aab0bb", TINTA, self.luz), 1.5))
         p.drawLine(0, h - 2, w, h - 2)
         p.setFont(letra(13))
         p.setPen(QColor(FRACO))
         p.drawText(QRectF(2, 4, w - 30, 18), Qt.AlignVCenter, self.titulo)
-        grande = 21 if h > 56 else 16
+        grande = 20 if h > 56 else 16
         p.setFont(letra(grande, QFont.DemiBold))
         p.setPen(QColor(TINTA))
         nome = p.fontMetrics().elidedText(self.itens.get(self.atual, self.atual), Qt.ElideRight, w - 30)
         p.drawText(QRectF(2, 23, w - 28, h - 29), Qt.AlignVCenter, nome)
-        icones.desenhar(p, "baixo", w - 22, 23 + (h - 29) / 2 - 8, 16, misturar(FRACO, TINTA, self.luz).name(), 2.6)
+        icones.desenhar(p, "baixo", w - 26, 23 + (h - 29) / 2 - 10, 20, TINTA, 2.1)
         self.foco(p)
 
 
@@ -472,7 +438,7 @@ class Barra(QWidget):
     def paintEvent(self, _):
         p = QPainter(self)
         p.fillRect(self.rect(), QColor(PALCO))
-        p.fillRect(QRectF(0, 0, self.width() * self.v, self.height()), QColor(AMARELO))
+        p.fillRect(QRectF(0, 0, self.width() * self.v, self.height()), QColor(AZUL))
 
 
 class Icone(QWidget):
@@ -498,19 +464,21 @@ class Balao(QWidget):
     def paintEvent(self, _):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        p.fillRect(self.rect(), QColor(PALCO))
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(PALCO))
+        p.drawRoundedRect(QRectF(self.rect()), 8, 8)
         w, h = self.width(), self.height()
         if not self.traducao:
-            p.setFont(letra(18, QFont.DemiBold))
+            p.setFont(letra(20, QFont.DemiBold))
             p.setPen(QColor(TINTA))
             p.drawText(QRectF(20, h / 2 - 24, w - 40, 26), Qt.AlignCenter, self.dica)
             p.setFont(letra(13))
             p.setPen(QColor(FRACO))
             p.drawText(QRectF(20, h / 2 + 5, w - 40, 20), Qt.AlignCenter, self.como)
             return
-        r = QRectF(48, 34, w - 96, h - 74)
+        r = QRectF(48, 14, w - 96, h - 42)
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor(ALTO))
+        p.setBrush(QColor(BRANCO))
         p.drawRoundedRect(r, 6, 6)
         c = r.center().x()
         p.drawPolygon(QPolygonF([QPointF(c - 12, r.bottom() - 1), QPointF(c + 12, r.bottom() - 1), QPointF(c, r.bottom() + 13)]))
@@ -520,5 +488,5 @@ class Balao(QWidget):
         p.drawText(QRectF(r.x() + 16, r.y() + 10, r.width() - 32, 18), Qt.AlignHCenter | Qt.AlignVCenter, o)
         p.setFont(letra(19, QFont.DemiBold))
         p.setPen(QColor(TINTA))
-        p.drawText(QRectF(r.x() + 16, r.y() + 30, r.width() - 32, r.height() - 38), Qt.AlignCenter | Qt.TextWordWrap,
+        p.drawText(QRectF(r.x() + 16, r.y() + 28, r.width() - 32, r.height() - 34), Qt.AlignCenter | Qt.TextWordWrap,
                    self.traducao)
